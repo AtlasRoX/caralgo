@@ -6,3 +6,4 @@ native/.sconsign.dblite
 bin/*.exp
 bin/*.lib
 build/
+native/**/*.o

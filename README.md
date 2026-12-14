@@ -65,7 +65,9 @@ godot --headless --path . res://scenes/training.tscn -- --generations=100 --popu
 godot --headless --path . res://tests/stress_test.tscn -- --cars=100,1000,5000
 ```
 
-The prebuilt native core is for **Windows x64**. On other platforms the project falls back to GDScript (slower), or you can [build the core](docs/INSTALLATION.md).
+Prebuilt native cores are included for **Windows x64** and **Linux x64**. On other platforms the project falls back to GDScript, which is slower, or you can [build the core](docs/INSTALLATION.md) yourself.
+
+Ready-made **Windows and Linux builds** are on the [Releases page](https://github.com/AtlasRoX/caralgo/releases).
 
 ## Performance
 Measured on a Ryzen 5 PRO 7540U (12 threads), headless:
