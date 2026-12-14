@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/track/track_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+track_name = "Default Circuit"
+control_points = PackedVector2Array(1000, 1700, 1600, 1700, 2300, 1700, 2800, 1600, 3000, 1200, 2850, 850, 2500, 700, 2200, 900, 1950, 1150, 1700, 1000, 1550, 650, 1200, 380, 600, 300, 300, 550, 470, 900, 300, 1250, 360, 1560, 560, 1700)
+road_width = 160.0
+subdivisions = 24
+sample_spacing = 20.0
+start_progress = 0.0

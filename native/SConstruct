@@ -1,0 +1,9 @@
+#!/usr/bin/env python
+# Build: python -m SCons platform=windows target=template_release custom_api_file=extension_api.json
+import os
+env = SConscript("godot-cpp/SConstruct")
+env.Append(CPPPATH=["src/"])
+sources = Glob("src/*.cpp")
+suffix = env["suffix"].replace(".dev", "").replace(".universal", "")
+lib = env.SharedLibrary("../bin/libcaralgo{}{}".format(suffix, env["SHLIBSUFFIX"]), source=sources)
+Default(lib)

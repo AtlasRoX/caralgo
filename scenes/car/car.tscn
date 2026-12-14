@@ -1,0 +1,32 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/car/car.gd" id="1_car"]
+[ext_resource type="Script" path="res://scripts/car/car_physics.gd" id="2_phys"]
+[ext_resource type="Script" path="res://scripts/car/car_visual.gd" id="3_vis"]
+[ext_resource type="Script" path="res://scripts/car/skid_marks.gd" id="4_skid"]
+
+[ext_resource type="PackedScene" path="res://scenes/car/car_sensors.tscn" id="5_sensors"]
+
+[sub_resource type="Resource" id="CarPhysics_default"]
+script = ExtResource("2_phys")
+
+[sub_resource type="RectangleShape2D" id="Shape_body"]
+size = Vector2(44, 22)
+
+[node name="Car" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_car")
+physics = SubResource("CarPhysics_default")
+
+[node name="SkidMarks" type="Node2D" parent="."]
+script = ExtResource("4_skid")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3_vis")
+
+[node name="Sensors" parent="." instance=ExtResource("5_sensors")]

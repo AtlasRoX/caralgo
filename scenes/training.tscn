@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/track/track.tscn" id="1_track"]
+[ext_resource type="Script" path="res://scripts/ai/generation_manager.gd" id="3_gen"]
+[ext_resource type="Script" path="res://scripts/camera/camera_controller.gd" id="4_cam"]
+
+[node name="Training" type="Node2D"]
+
+[node name="Track" parent="." instance=ExtResource("1_track")]
+
+[node name="Session" type="Node2D" parent="." node_paths=PackedStringArray("track")]
+script = ExtResource("3_gen")
+track = NodePath("../Track")
+autostart = true
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("4_cam")
+track_path = NodePath("../Track")

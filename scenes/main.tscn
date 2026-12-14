@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="0_main"]
+[ext_resource type="PackedScene" path="res://scenes/track/track.tscn" id="1_track"]
+[ext_resource type="Script" path="res://scripts/camera/camera_controller.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://scenes/car/car.tscn" id="3_car"]
+[ext_resource type="Script" path="res://scripts/car/keyboard_car_controller.gd" id="4_kb"]
+[ext_resource type="Script" path="res://scripts/ui/debug_hud.gd" id="5_hud"]
+
+[ext_resource type="Script" path="res://scripts/ai/ai_controller.gd" id="6_ai"]
+
+[sub_resource type="StyleBoxFlat" id="HudBox"]
+bg_color = Color(0, 0, 0, 0.55)
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Main" type="Node2D"]
+script = ExtResource("0_main")
+
+[node name="Track" parent="." instance=ExtResource("1_track")]
+
+[node name="Car" parent="." instance=ExtResource("3_car")]
+
+[node name="KeyboardController" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("4_kb")
+car = NodePath("../Car")
+
+[node name="AIController" type="Node" parent="." node_paths=PackedStringArray("car")]
+script = ExtResource("6_ai")
+car = NodePath("../Car")
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("2_cam")
+track_path = NodePath("../Track")
+
+[node name="HUD" type="CanvasLayer" parent="." node_paths=PackedStringArray("car", "ai")]
+script = ExtResource("5_hud")
+car = NodePath("../Car")
+ai = NodePath("../AIController")
+
+[node name="Panel" type="PanelContainer" parent="HUD"]
+offset_left = 10.0
+offset_top = 10.0
+theme_override_styles/panel = SubResource("HudBox")
+
+[node name="Label" type="Label" parent="HUD/Panel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14

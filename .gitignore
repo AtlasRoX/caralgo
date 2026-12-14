@@ -1,0 +1,7 @@
+.godot/
+*.import
+native/godot-cpp/
+native/**/*.obj
+native/.sconsign.dblite
+bin/*.exp
+bin/*.lib

@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/editor/track_editor.gd" id="1_ed"]
+[ext_resource type="PackedScene" path="res://scenes/track/track.tscn" id="2_track"]
+[ext_resource type="Script" path="res://scripts/camera/camera_controller.gd" id="3_cam"]
+
+[node name="TrackEditor" type="Node2D"]
+script = ExtResource("1_ed")
+
+[node name="Track" parent="." instance=ExtResource("2_track")]
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("3_cam")
